@@ -61,18 +61,21 @@ Bash (awk) · Python · pandas · SQLite · Streamlit · Plotly
 
 ## Dataset
 
-**Web Server Log Dataset** (Zenodo, published May 2026): real-world web server
-logs from two Indonesian public-sector organizations, anonymized as
-"Organization X" and "Organization Y". MIT license. Organization X is Apache
-(60 log files, 12 Aug to 7 Oct 2025); Organization Y is OpenLiteSpeed.
+**Web Server Log Dataset** (Zenodo, published May 2026, MIT license): real-world
+web server logs from two Indonesian public-sector organizations.
 Record: <https://zenodo.org/records/20001206>
 
-The raw files are not stored in this repo. Download them from the Zenodo record
-and unzip them so you have `data/raw/organization-x/` and `data/raw/organization-y/`.
-Parsed CSVs go to `data/processed/<organization>/`. Both folders are gitignored.
+This project uses **Organization Y's CyberPanel access log**
+(`log/usr/local/lscp/cyberpanel/logs/access.log`): 127,589 requests from
+14 Dec 2023 to 30 Apr 2025, 2,634 distinct client IPs. It is the access log of the
+CyberPanel control panel itself, so most traffic is administrators using the panel.
+It also contains probes against known CyberPanel vulnerabilities.
 
-Note: the client IPs in Organization X are anonymized to a single placeholder, so
-its detectors rely on request paths, user agents and status codes instead of IPs.
+The raw files are not stored in this repo. Download `organization-y.zip` from the
+Zenodo record, unzip it into `data/raw/organization-y/`, then run the pipeline.
+Parsed output goes to `data/processed/organization-y/`. Both folders are gitignored.
+
+Note: client IPs in the dataset are pseudonymized. Never publish full IPs.
 
 ## Project layout
 
