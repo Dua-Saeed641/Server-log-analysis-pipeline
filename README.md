@@ -56,6 +56,20 @@ flowchart TD
     class T1,T2,T3,T4 threat
 ```
 
+## Statistical analysis
+
+Beyond rule-based detection, `analysis/stats/` applies five statistical methods to the Organization Y CyberPanel log. Run `python analysis/stats/run_all.py` to reproduce them; numbers are written to `analysis/stats_results.json` and figures to `analysis/figures/`.
+
+| # | Question | Method | Result |
+|---|----------|--------|--------|
+| A | How concentrated is traffic per IP? | Discrete power-law MLE (Clauset-Shalizi-Newman), Vuong / likelihood-ratio tests, bootstrap goodness-of-fit, Gini | Gini 0.93; top 1% of IPs send 58.8% of requests. Power law (alpha = 1.69) beats lognormal and exponential; an exact pure power law is rejected (bootstrap p < 0.002). |
+| B | Which hours are truly abnormal? | Negative-binomial regression with daily harmonics, weekday and month effects; robust refit; Benjamini-Hochberg FDR 1% | Hourly counts are heavily overdispersed (Poisson would be badly wrong). 152 anomalous hours in 99 episodes. Residuals are still autocorrelated, so p-values are approximate. |
+| C | When did the probe campaign start? | Bayesian change-point (gamma-Poisson vs negative-binomial), optimal partitioning | Zero probes for 318 days, then 11 on 27 Oct 2024 and 234 on 29 Oct, the day CVE-2024-51567 was published. Simulation shows the Poisson model gives overconfident intervals (27% coverage); the negative-binomial one is calibrated (98%). |
+| D | How many probing IPs went unseen? | Chao2 incidence-based richness estimator | 370 IPs seen; at least about 766 (95% CI 645-940) estimated. A lower bound; IPs are pseudonymised and may be shared or rotating. |
+| E | Are there distinct client behaviours? | Gaussian mixture on timing, entropy, burstiness and error-rate features; BIC; stability by resampling | 9 behaviour groups for 298 IPs with 20+ requests. One group (about 16 IPs, 96% errors) is only partly caught by the rule detectors. |
+
+Limits: single log, pseudonymised IPs, labels are incomplete, results describe this dataset only.
+
 ## Tech stack
 Bash (awk) · Python · pandas · SQLite · Streamlit · Plotly
 
