@@ -70,6 +70,17 @@ Beyond rule-based detection, `analysis/stats/` applies five statistical methods 
 
 Limits: single log, pseudonymised IPs, labels are incomplete, results describe this dataset only.
 
+## Dashboard
+
+An interactive Streamlit dashboard sits on top of the processed database: KPI cards with period-over-period change, traffic over time (hour, day, week or month), status mix, a weekday-by-hour heatmap, detector results, the probe-campaign timeline, a searchable table of flagged IPs with CSV download and a per-IP drill-down, and the statistical findings. Sidebar filters (date range, status class, client type, detector) update every chart. IP addresses are replaced by anonymised labels (`ip-0001`, ...) and never displayed.
+
+```bash
+pip install -r requirements.txt
+streamlit run dashboard/app.py
+```
+
+The dashboard reads `data/processed/organization-y/analysis.db` (build it with the steps above; set `LOG_DB` to use another path).
+
 ## Tech stack
 Bash (awk) · Python · pandas · SQLite · Streamlit · Plotly
 
