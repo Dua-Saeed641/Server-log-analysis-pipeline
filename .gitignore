@@ -1,0 +1,17 @@
+# Raw datasets are downloaded, not committed
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Python / tooling
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+*.db
+*.sqlite
+
+# OS / editor
+.DS_Store
+Thumbs.db
