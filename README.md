@@ -84,7 +84,6 @@ parser/       bash scripts: log -> CSV
 analysis/     pandas / SQL analysis
 detectors/    rule-based threat detection
 dashboard/    Streamlit app
-docs/         learning notes (PDF)
 tests/        parser tests and a small fixture
 data/raw/     downloaded logs (gitignored)
 ```
